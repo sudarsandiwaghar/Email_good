@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>MailFlow — Email Marketing Platform</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#04070f;
+  --bg2:#080d1a;
+  --bg3:#0c1221;
+  --surface:#0f1628;
+  --surface2:#131d30;
+  --border:rgba(99,130,255,0.12);
+  --border2:rgba(99,130,255,0.22);
+  --accent:#4f6fff;
+  --accent2:#7c3aed;
+  --cyan:#00d4ff;
+  --green:#00e5a0;
+  --pink:#ff4fa3;
+  --amber:#ffb800;
+  --text:#e8edf8;
+  --muted:#6b7a99;
+  --muted2:#8892aa;
+  --font-display:'Space Grotesk',sans-serif;
+  --font-mono:'Space Mono',monospace;
+  --font-body:'Inter',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px;}
+
+/* ─── NAV ─── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:200;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:rgba(4,7,15,0.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:var(--font-display);font-weight:700;font-size:1.1rem;letter-spacing:-0.5px;display:flex;align-items:center;gap:10px;}
+.nav-logo-icon{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;}
+.nav-logo-icon svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-size:.82rem;color:var(--muted2);text-decoration:none;letter-spacing:.02em;font-family:var(--font-display);font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:var(--text);}
+.nav-right{display:flex;gap:.75rem;align-items:center;}
+.btn-ghost{background:transparent;border:1px solid var(--border2);color:var(--muted2);padding:.4rem 1rem;border-radius:6px;font-size:.8rem;cursor:pointer;font-family:var(--font-display);transition:all .2s;}
+.btn-ghost:hover{color:var(--text);border-color:var(--accent);}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:.45rem 1.25rem;border-radius:6px;font-size:.82rem;font-weight:600;cursor:pointer;font-family:var(--font-display);transition:opacity .2s,transform .2s;}
+.btn-primary:hover{opacity:.85;transform:translateY(-1px);}
+
+/* ─── HERO ─── */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:80px 6% 60px;}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;max-width:1200px;width:100%;margin:0 auto;}
+.hero-left{}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:.7rem;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.5rem;padding:.3rem .8rem;background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.18);border-radius:4px;}
+.hero-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);display:block;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+.hero-h1{font-family:var(--font-display);font-size:clamp(2.4rem,4.5vw,3.8rem);font-weight:700;line-height:1.08;letter-spacing:-2px;margin-bottom:1.5rem;}
+.hero-h1 .line2{color:var(--muted);font-weight:300;display:block;}
+.hero-h1 .accent-word{background:linear-gradient(90deg,var(--accent),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-desc{font-size:.95rem;color:var(--muted2);line-height:1.8;max-width:460px;margin-bottom:2.5rem;}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem;}
+.hero-btn-main{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:.75rem 2rem;border-radius:8px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:var(--font-display);letter-spacing:-.3px;transition:transform .2s,box-shadow .2s;}
+.hero-btn-main:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(79,111,255,.3);}
+.hero-btn-sec{background:transparent;color:var(--text);border:1px solid var(--border2);padding:.75rem 2rem;border-radius:8px;font-size:.9rem;font-weight:600;cursor:pointer;font-family:var(--font-display);transition:all .2s;}
+.hero-btn-sec:hover{background:rgba(255,255,255,.04);border-color:var(--accent);}
+.hero-kpis{display:flex;gap:2rem;}
+.kpi{border-left:2px solid var(--accent);padding-left:.875rem;}
+.kpi-val{font-family:var(--font-display);font-size:1.3rem;font-weight:700;}
+.kpi-label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:1px;}
+
+/* Hero right — mock dashboard */
+.hero-right{position:relative;}
+.mock-dash{background:var(--surface);border:1px solid var(--border2);border-radius:16px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.6);}
+.mock-topbar{background:var(--surface2);padding:.75rem 1.25rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.5rem;}
+.mock-dot{width:9px;height:9px;border-radius:50%;}
+.mock-topbar-title{font-family:var(--font-mono);font-size:.65rem;color:var(--muted);margin-left:.5rem;}
+.mock-body{padding:1.25rem;}
+.mock-stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-bottom:1rem;}
+.mock-stat{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.6rem .7rem;}
+.ms-label{font-size:.6rem;color:var(--muted);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.06em;}
+.ms-val{font-family:var(--font-display);font-size:1rem;font-weight:700;margin-top:2px;}
+.ms-val.cyan{color:var(--cyan);}
+.ms-val.green{color:var(--green);}
+.ms-val.pink{color:var(--pink);}
+.ms-val.amber{color:var(--amber);}
+.ms-delta{font-size:.58rem;margin-top:2px;}
+.ms-delta.up{color:var(--green);}
+.ms-delta.dn{color:var(--pink);}
+.mock-chart-area{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.75rem;margin-bottom:.75rem;height:90px;position:relative;overflow:hidden;}
+.chart-label{font-family:var(--font-mono);font-size:.6rem;color:var(--muted);margin-bottom:.4rem;}
+.chart-bars{display:flex;align-items:flex-end;gap:5px;height:60px;}
+.cb{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(to top,var(--accent),rgba(79,111,255,.3));transition:height .3s;}
+.mock-campaigns{display:flex;flex-direction:column;gap:.5rem;}
+.mc-row{display:flex;align-items:center;gap:.75rem;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.6rem .8rem;}
+.mc-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.mc-name{font-size:.72rem;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mc-badge{font-size:.58rem;font-family:var(--font-mono);padding:.15rem .5rem;border-radius:3px;}
+.badge-live{background:rgba(0,229,160,.12);color:var(--green);border:1px solid rgba(0,229,160,.2);}
+.badge-sched{background:rgba(255,184,0,.1);color:var(--amber);border:1px solid rgba(255,184,0,.2);}
+.badge-draft{background:rgba(107,122,153,.1);color:var(--muted2);border:1px solid var(--border);}
+.mc-ctr{font-family:var(--font-mono);font-size:.65rem;color:var(--muted2);white-space:nowrap;}
+
+/* ─── SECTION BASE ─── */
+.section{padding:110px 6%;}
+.section-inner{max-width:1200px;margin:0 auto;}
+.eyebrow{font-family:var(--font-mono);font-size:.68rem;color:var(--cyan);letter-spacing:.14em;text-transform:uppercase;margin-bottom:.9rem;display:flex;align-items:center;gap:.5rem;}
+.eyebrow::before{content:'//';color:var(--muted);font-size:.62rem;}
+.sh2{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;letter-spacing:-1px;line-height:1.1;margin-bottom:.9rem;}
+.sdesc{font-size:.95rem;color:var(--muted2);line-height:1.75;max-width:540px;}
+
+/* ─── MARQUEE ─── */
+.marquee-wrap{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:.9rem 0;overflow:hidden;}
+.marquee-track{display:flex;gap:3rem;animation:marquee 28s linear infinite;width:max-content;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%)}}
+.marquee-item{display:flex;align-items:center;gap:.6rem;font-family:var(--font-mono);font-size:.72rem;color:var(--muted2);white-space:nowrap;}
+.marquee-item svg{width:14px;height:14px;stroke:var(--accent);fill:none;stroke-width:2;flex-shrink:0;}
+
+/* ─── FEATURES ─── */
+#features{background:var(--bg2);}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-top:3.5rem;}
+.feat-cell{background:var(--bg2);padding:2rem;transition:background .25s;}
+.feat-cell:hover{background:var(--surface);}
+.feat-icon-wrap{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;}
+.feat-icon-wrap svg{width:20px;height:20px;fill:none;stroke-width:1.8;}
+.fi-blue{background:rgba(79,111,255,.12);}
+.fi-blue svg{stroke:var(--accent);}
+.fi-cyan{background:rgba(0,212,255,.1);}
+.fi-cyan svg{stroke:var(--cyan);}
+.fi-violet{background:rgba(124,58,237,.15);}
+.fi-violet svg{stroke:#a78bfa;}
+.fi-green{background:rgba(0,229,160,.1);}
+.fi-green svg{stroke:var(--green);}
+.fi-pink{background:rgba(255,79,163,.1);}
+.fi-pink svg{stroke:var(--pink);}
+.fi-amber{background:rgba(255,184,0,.1);}
+.fi-amber svg{stroke:var(--amber);}
+.feat-title{font-family:var(--font-display);font-size:.95rem;font-weight:700;margin-bottom:.5rem;letter-spacing:-.3px;}
+.feat-desc{font-size:.82rem;color:var(--muted2);line-height:1.7;}
+.feat-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.9rem;}
+.ftag{font-family:var(--font-mono);font-size:.6rem;padding:.18rem .55rem;border-radius:3px;background:rgba(79,111,255,.08);border:1px solid rgba(79,111,255,.15);color:var(--muted2);}
+
+/* ─── TECH STACK ─── */
+#tech{background:var(--bg);}
+.tech-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:3.5rem;}
+.tech-left{}
+.tech-right{}
+.tech-category{margin-bottom:2rem;}
+.tech-cat-label{font-family:var(--font-mono);font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem;display:flex;align-items:center;gap:.6rem;}
+.tech-cat-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.tech-pills{display:flex;flex-wrap:wrap;gap:.45rem;}
+.tpill{font-size:.78rem;padding:.3rem .8rem;border-radius:5px;border:1px solid var(--border);background:var(--surface);font-family:var(--font-display);font-weight:500;transition:all .2s;cursor:default;}
+.tpill:hover{border-color:var(--accent);color:var(--accent);background:rgba(79,111,255,.06);}
+.tpill.hi{border-color:rgba(0,212,255,.3);color:var(--cyan);background:rgba(0,212,255,.06);}
+/* arch diagram */
+.arch{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem;}
+.arch-title{font-family:var(--font-mono);font-size:.65rem;color:var(--muted);margin-bottom:1.25rem;text-transform:uppercase;letter-spacing:.1em;}
+.arch-layer{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1rem;}
+.al-label{font-size:.62rem;color:var(--muted);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem;}
+.al-boxes{display:flex;gap:.4rem;flex-wrap:wrap;}
+.al-box{font-size:.7rem;padding:.3rem .65rem;border-radius:5px;font-family:var(--font-display);font-weight:600;border:1px solid;}
+.al-box.fe{background:rgba(79,111,255,.1);border-color:rgba(79,111,255,.25);color:#818cf8;}
+.al-box.be{background:rgba(0,212,255,.08);border-color:rgba(0,212,255,.2);color:var(--cyan);}
+.al-box.db{background:rgba(0,229,160,.08);border-color:rgba(0,229,160,.2);color:var(--green);}
+.al-box.em{background:rgba(255,184,0,.08);border-color:rgba(255,184,0,.2);color:var(--amber);}
+.al-box.cl{background:rgba(124,58,237,.1);border-color:rgba(124,58,237,.25);color:#c4b5fd;}
+.arch-arrow{text-align:center;color:var(--muted);font-size:.7rem;margin:.1rem 0;}
+
+/* ─── WORKFLOW ─── */
+#workflow{background:var(--bg2);}
+.wf-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:3.5rem;position:relative;}
+.wf-grid::before{content:'';position:absolute;top:28px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--border2),var(--border2),transparent);}
+.wf-step{padding:0 1rem;text-align:center;}
+.wf-num-wrap{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;border:1px solid var(--border2);background:var(--surface);position:relative;z-index:1;}
+.wf-num{font-family:var(--font-mono);font-size:.8rem;font-weight:700;color:var(--accent);}
+.wf-title{font-family:var(--font-display);font-size:.85rem;font-weight:700;margin-bottom:.4rem;letter-spacing:-.3px;}
+.wf-desc{font-size:.75rem;color:var(--muted2);line-height:1.6;}
+
+/* ─── ANALYTICS ─── */
+#analytics{background:var(--bg);}
+.analytics-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:center;margin-top:3.5rem;}
+.analytics-left{}
+.analytics-features{display:flex;flex-direction:column;gap:1rem;margin-top:2rem;}
+.af-item{display:flex;gap:.875rem;align-items:flex-start;padding:1rem;border:1px solid var(--border);border-radius:10px;background:var(--surface);transition:border-color .2s;}
+.af-item:hover{border-color:var(--border2);}
+.af-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.af-icon svg{width:16px;height:16px;fill:none;stroke-width:1.8;}
+.af-text h4{font-size:.85rem;font-weight:600;font-family:var(--font-display);margin-bottom:.2rem;letter-spacing:-.2px;}
+.af-text p{font-size:.78rem;color:var(--muted2);line-height:1.55;}
+/* analytics right - live panel */
+.analytics-panel{background:var(--surface);border:1px solid var(--border2);border-radius:16px;overflow:hidden;}
+.ap-header{background:var(--surface2);padding:.875rem 1.25rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.ap-header-title{font-family:var(--font-display);font-size:.82rem;font-weight:700;}
+.ap-live{display:flex;align-items:center;gap:.4rem;font-family:var(--font-mono);font-size:.62rem;color:var(--green);}
+.ap-live::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--green);display:block;animation:blink 1.5s infinite;}
+.ap-body{padding:1.25rem;}
+.ap-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-bottom:1rem;}
+.ap-metric{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.875rem;}
+.apm-label{font-size:.62rem;color:var(--muted);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.3rem;}
+.apm-val{font-family:var(--font-display);font-size:1.4rem;font-weight:700;}
+.apm-trend{font-size:.65rem;margin-top:.25rem;}
+.trend-up{color:var(--green);}
+.trend-dn{color:var(--pink);}
+/* mini area chart */
+.ap-chart{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.875rem;margin-bottom:.75rem;}
+.apc-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.625rem;}
+.apc-title{font-size:.65rem;color:var(--muted);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.07em;}
+.apc-val{font-family:var(--font-display);font-size:.82rem;font-weight:700;color:var(--cyan);}
+.sparkline-wrap{position:relative;height:50px;}
+.sparkline-wrap svg{width:100%;height:100%;}
+/* geo list */
+.ap-geo{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.875rem;}
+.apg-title{font-size:.62rem;color:var(--muted);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.625rem;}
+.geo-row{display:flex;align-items:center;gap:.625rem;margin-bottom:.4rem;}
+.geo-flag{font-size:.8rem;}
+.geo-name{font-size:.72rem;flex:1;}
+.geo-bar-wrap{flex:2;height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+.geo-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--cyan));border-radius:2px;}
+.geo-pct{font-family:var(--font-mono);font-size:.62rem;color:var(--muted2);min-width:28px;text-align:right;}
+
+/* ─── COMPLIANCE ─── */
+#compliance{background:var(--bg2);}
+.comp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3.5rem;}
+.comp-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:border-color .25s,transform .25s;}
+.comp-card:hover{border-color:var(--border2);transform:translateY(-3px);}
+.comp-badge{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--font-mono);font-size:.6rem;padding:.2rem .6rem;border-radius:3px;margin-bottom:1rem;text-transform:uppercase;letter-spacing:.08em;}
+.cb-green{background:rgba(0,229,160,.08);border:1px solid rgba(0,229,160,.2);color:var(--green);}
+.cb-blue{background:rgba(79,111,255,.08);border:1px solid rgba(79,111,255,.2);color:var(--accent);}
+.cb-amber{background:rgba(255,184,0,.08);border:1px solid rgba(255,184,0,.2);color:var(--amber);}
+.comp-title{font-family:var(--font-display);font-size:.95rem;font-weight:700;margin-bottom:.5rem;letter-spacing:-.3px;}
+.comp-desc{font-size:.8rem;color:var(--muted2);line-height:1.65;}
+.comp-list{list-style:none;margin-top:.875rem;display:flex;flex-direction:column;gap:.35rem;}
+.comp-list li{font-size:.75rem;color:var(--muted2);display:flex;align-items:center;gap:.45rem;}
+.comp-list li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+
+/* ─── TEAM / ADMIN ─── */
+#admin{background:var(--bg);}
+.admin-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:center;margin-top:3.5rem;}
+.admin-mock{background:var(--surface);border:1px solid var(--border2);border-radius:16px;overflow:hidden;}
+.am-sidebar{background:var(--bg3);width:140px;float:left;height:280px;border-right:1px solid var(--border);padding:.875rem;}
+.am-sidebar-title{font-size:.6rem;color:var(--muted);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem;}
+.am-nav-item{padding:.4rem .5rem;border-radius:5px;font-size:.7rem;margin-bottom:.25rem;cursor:pointer;display:flex;align-items:center;gap:.5rem;transition:background .2s;color:var(--muted2);}
+.am-nav-item.active{background:rgba(79,111,255,.12);color:var(--text);}
+.am-nav-item svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;flex-shrink:0;}
+.am-content{margin-left:140px;padding:.875rem;}
+.am-row{display:flex;align-items:center;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.72rem;gap:.5rem;}
+.am-row:last-child{border-bottom:none;}
+.am-user-dot{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.55rem;font-weight:700;flex-shrink:0;}
+.am-role{font-family:var(--font-mono);font-size:.58rem;padding:.12rem .45rem;border-radius:3px;}
+.role-admin{background:rgba(79,111,255,.1);color:var(--accent);border:1px solid rgba(79,111,255,.2);}
+.role-mgr{background:rgba(0,212,255,.08);color:var(--cyan);border:1px solid rgba(0,212,255,.18);}
+.role-view{background:rgba(107,122,153,.1);color:var(--muted2);border:1px solid var(--border);}
+.admin-right .sh2{margin-bottom:.75rem;}
+.admin-points{display:flex;flex-direction:column;gap:.875rem;margin-top:1.5rem;}
+.ap-point{display:flex;gap:.875rem;align-items:flex-start;}
+.ap-point-num{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);background:rgba(79,111,255,.1);border:1px solid rgba(79,111,255,.2);width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.ap-point-text h4{font-family:var(--font-display);font-size:.88rem;font-weight:700;margin-bottom:.2rem;letter-spacing:-.2px;}
+.ap-point-text p{font-size:.78rem;color:var(--muted2);line-height:1.6;}
+
+/* ─── CTA ─── */
+#cta{background:var(--bg);padding:100px 6%;}
+.cta-box{max-width:800px;margin:0 auto;text-align:center;background:var(--surface);border:1px solid var(--border2);border-radius:20px;padding:4rem 3rem;position:relative;overflow:hidden;}
+.cta-box::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(79,111,255,.15),transparent);pointer-events:none;}
+.cta-box .sh2{font-size:clamp(1.7rem,3vw,2.5rem);margin-bottom:.75rem;}
+.cta-box .sdesc{margin:0 auto 2.5rem;max-width:500px;}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.cta-label{display:flex;align-items:center;justify-content:center;gap:2rem;margin-top:2rem;flex-wrap:wrap;}
+.cta-label-item{display:flex;align-items:center;gap:.4rem;font-size:.75rem;color:var(--muted);}
+.cta-label-item svg{width:13px;height:13px;stroke:var(--green);fill:none;stroke-width:2.5;}
+
+/* ─── FOOTER ─── */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:3.5rem 6%;}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;}
+.footer-brand{}
+.footer-logo{font-family:var(--font-display);font-weight:700;font-size:1.1rem;letter-spacing:-.4px;margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem;}
+.footer-logo-icon{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;}
+.footer-logo-icon svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2;}
+.footer-tagline{font-size:.8rem;color:var(--muted);line-height:1.7;max-width:220px;}
+.footer-built{margin-top:1.25rem;font-size:.7rem;color:var(--muted);line-height:1.6;}
+.footer-built span{color:var(--accent);}
+.footer-col h5{font-family:var(--font-mono);font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.875rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+.footer-col ul li a{font-size:.8rem;color:var(--muted2);text-decoration:none;transition:color .2s;}
+.footer-col ul li a:hover{color:var(--text);}
+.footer-bottom{max-width:1200px;margin:2.5rem auto 0;padding-top:1.5rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.footer-copy{font-size:.75rem;color:var(--muted);}
+.footer-badges{display:flex;gap:.5rem;}
+.fbadge{font-family:var(--font-mono);font-size:.58rem;padding:.2rem .55rem;border-radius:3px;border:1px solid var(--border);color:var(--muted2);}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .feat-grid{grid-template-columns:1fr 1fr;}
+  .tech-layout{grid-template-columns:1fr;}
+  .wf-grid{grid-template-columns:1fr 1fr;gap:1rem;}
+  .wf-grid::before{display:none;}
+  .analytics-layout{grid-template-columns:1fr;}
+  .comp-grid{grid-template-columns:1fr 1fr;}
+  .admin-layout{grid-template-columns:1fr;}
+  footer .footer-inner{grid-template-columns:1fr 1fr;}
+  footer .footer-brand{grid-column:1/-1;}
+}
+@media(max-width:580px){
+  .feat-grid{grid-template-columns:1fr;}
+  .comp-grid{grid-template-columns:1fr;}
+  .cta-box{padding:2.5rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="nav">
+  <div class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </div>
+    MailFlow
+  </div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#tech">Stack</a></li>
+    <li><a href="#workflow">Workflow</a></li>
+    <li><a href="#analytics">Analytics</a></li>
+    <li><a href="#compliance">Security</a></li>
+    <li><a href="#admin">Admin</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-ghost">Sign In</button>
+    <button class="btn-primary" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Get Started</button>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Full Stack · Email Marketing Platform</div>
+      <h1 class="hero-h1">
+        Send campaigns<br>
+        <span class="line2">that actually <span class="accent-word">convert.</span></span>
+      </h1>
+      <p class="hero-desc">MailFlow brings together bulk sending, automation, A/B testing, subscriber segmentation, and real-time analytics — built on a production-grade full-stack architecture.</p>
+      <div class="hero-actions">
+        <button class="hero-btn-main" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Explore Platform</button>
+        <button class="hero-btn-sec" onclick="document.getElementById('tech').scrollIntoView({behavior:'smooth'})">View Tech Stack</button>
+      </div>
+      <div class="hero-kpis">
+        <div class="kpi"><div class="kpi-val">99.9%</div><div class="kpi-label">Deliverability</div></div>
+        <div class="kpi"><div class="kpi-val">10M+</div><div class="kpi-label">Emails / month</div></div>
+        <div class="kpi"><div class="kpi-val">GDPR</div><div class="kpi-label">Compliant</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="mock-dash">
+        <div class="mock-topbar">
+          <div class="mock-dot" style="background:#ff5f57;"></div>
+          <div class="mock-dot" style="background:#febc2e;"></div>
+          <div class="mock-dot" style="background:#28c840;"></div>
+          <span class="mock-topbar-title">mailflow / dashboard</span>
+        </div>
+        <div class="mock-body">
+          <div class="mock-stats-row">
+            <div class="mock-stat"><div class="ms-label">Open Rate</div><div class="ms-val cyan">42.6%</div><div class="ms-delta up">↑ 5.2%</div></div>
+            <div class="mock-stat"><div class="ms-label">CTR</div><div class="ms-val green">18.3%</div><div class="ms-delta up">↑ 2.1%</div></div>
+            <div class="mock-stat"><div class="ms-label">Bounce</div><div class="ms-val pink">0.4%</div><div class="ms-delta up">↓ improved</div></div>
+            <div class="mock-stat"><div class="ms-label">Subs</div><div class="ms-val amber">128K</div><div class="ms-delta up">↑ 3.4K</div></div>
+          </div>
+          <div class="mock-chart-area">
+            <div class="chart-label">Campaign performance — last 14 days</div>
+            <div class="chart-bars" id="chart-bars"></div>
+          </div>
+          <div class="mock-campaigns">
+            <div class="mc-row"><div class="mc-dot" style="background:#00d4ff;"></div><div class="mc-name">Summer Product Launch</div><span class="mc-badge badge-live">LIVE</span><div class="mc-ctr">CTR 21.4%</div></div>
+            <div class="mc-row"><div class="mc-dot" style="background:#ffb800;"></div><div class="mc-name">Re-engagement Series</div><span class="mc-badge badge-sched">SCHEDULED</span><div class="mc-ctr">CTR —</div></div>
+            <div class="mc-row"><div class="mc-dot" style="background:#6b7a99;"></div><div class="mc-name">Newsletter #47</div><span class="mc-badge badge-draft">DRAFT</span><div class="mc-ctr">CTR —</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MARQUEE ─── -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee-track">
+    <div class="marquee-item"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>SendGrid</div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>Mailgun</div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>React.js</div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3c4 3 6 5.5 6 9s-2 6-6 9M12 3c-4 3-6 5.5-6 9s2 6 6 9M3 12h18"/></svg>Node.js</div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4.03 3-9 3S3 13.66 3 12"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/></svg>MongoDB</div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>AWS SES</div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M8 4v16M16 4v16M2 12h20"/></svg>PostgreSQL</div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>Redis</div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.48 2 2 0 0 1 3.58 1.5h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l1.77-1.77a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Zapier</div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>JWT + OAuth 2.0</div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Socket.io</div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Vercel + AWS</div>
+  </div>
+</div>
+
+<!-- ─── FEATURES ─── -->
+<section id="features" class="section">
+  <div class="section-inner">
+    <div class="eyebrow">Core Features</div>
+    <h2 class="sh2">Eight pillars of a complete<br>email marketing platform</h2>
+    <p class="sdesc">Every feature mapped directly to the project specification — built for real campaign workflows, not demos.</p>
+    <div class="feat-grid">
+
+      <div class="feat-cell">
+        <div class="feat-icon-wrap fi-blue">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="feat-title">User & Role Management</div>
+        <div class="feat-desc">Secure login via JWT and OAuth 2.0 with Google and Facebook SSO. Role-based access control with Admins, Campaign Managers, and Viewers. Sender reputation tracking per profile.</div>
+        <div class="feat-tags"><span class="ftag">JWT</span><span class="ftag">OAuth 2.0</span><span class="ftag">RBAC</span></div>
+      </div>
+
+      <div class="feat-cell">
+        <div class="feat-icon-wrap fi-cyan">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+        </div>
+        <div class="feat-title">Subscriber Management</div>
+        <div class="feat-desc">CSV import/export, CRM API integration, demographic and engagement-based segmentation. Double opt-in, consent management, and automatic bounce and unsubscribe handling.</div>
+        <div class="feat-tags"><span class="ftag">CSV Upload</span><span class="ftag">Segmentation</span><span class="ftag">Double Opt-in</span></div>
+      </div>
+
+      <div class="feat-cell">
+        <div class="feat-icon-wrap fi-violet">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <div class="feat-title">Drag & Drop Campaign Builder</div>
+        <div class="feat-desc">Visual email editor with a pre-designed template library for newsletters, promotions, and transactional emails. Dynamic {FirstName} personalization and A/B testing for subject lines, content, and CTAs.</div>
+        <div class="feat-tags"><span class="ftag">Templates</span><span class="ftag">Personalization</span><span class="ftag">A/B Testing</span></div>
+      </div>
+
+      <div class="feat-cell">
+        <div class="feat-icon-wrap fi-amber">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="feat-title">Email Automation & Scheduling</div>
+        <div class="feat-desc">Drip campaigns for onboarding and follow-ups. Triggered emails on user actions like abandoned cart or sign-up. Optimal send-time scheduling, plus Webhook and API support for external automation.</div>
+        <div class="feat-tags"><span class="ftag">Drip Campaigns</span><span class="ftag">Triggers</span><span class="ftag">Webhooks</span></div>
+      </div>
+
+      <div class="feat-cell">
+        <div class="feat-icon-wrap fi-green">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <div class="feat-title">Analytics & Tracking</div>
+        <div class="feat-desc">Open rates, CTR, and bounce rates per campaign. Geolocation and device tracking, heatmap analytics for click zones inside emails, and a real-time reporting dashboard powered by WebSockets.</div>
+        <div class="feat-tags"><span class="ftag">Heatmaps</span><span class="ftag">Geolocation</span><span class="ftag">Real-time</span></div>
+      </div>
+
+      <div class="feat-cell">
+        <div class="feat-icon-wrap fi-pink">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="feat-title">Security & Compliance</div>
+        <div class="feat-desc">GDPR and CAN-SPAM compliant with easy opt-out. DKIM, SPF, and DMARC support for email authentication. AES encryption for sensitive data, IP reputation monitoring, and reCAPTCHA for signups.</div>
+        <div class="feat-tags"><span class="ftag">GDPR</span><span class="ftag">DKIM/SPF/DMARC</span><span class="ftag">AES</span></div>
+      </div>
+
+      <div class="feat-cell">
+        <div class="feat-icon-wrap fi-blue">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </div>
+        <div class="feat-title">Notifications & Alerts</div>
+        <div class="feat-desc">Campaign success alerts, bounce and complaint notifications, and scheduled reminders for upcoming campaigns. Real-time status updates via Socket.io WebSockets.</div>
+        <div class="feat-tags"><span class="ftag">WebSockets</span><span class="ftag">Bounce Alerts</span><span class="ftag">Reminders</span></div>
+      </div>
+
+      <div class="feat-cell">
+        <div class="feat-icon-wrap fi-cyan">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </div>
+        <div class="feat-title">Admin Panel</div>
+        <div class="feat-desc">Full user and subscription management with approval workflows. Campaign dashboard with edit and delete controls. Email quota and usage tracking, plus blacklist and whitelist management.</div>
+        <div class="feat-tags"><span class="ftag">User Mgmt</span><span class="ftag">Quota Tracking</span><span class="ftag">Blacklists</span></div>
+      </div>
+
+      <div class="feat-cell" style="grid-column:3;grid-row:3;">
+        <div class="feat-icon-wrap fi-violet">
+          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <div class="feat-title">Third-Party Integrations</div>
+        <div class="feat-desc">Connect to HubSpot, Salesforce, and custom CRMs. Google Analytics API for performance tracking. Zapier for no-code workflow automation with hundreds of apps.</div>
+        <div class="feat-tags"><span class="ftag">HubSpot</span><span class="ftag">Salesforce</span><span class="ftag">Zapier</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── TECH STACK ─── -->
+<section id="tech" class="section">
+  <div class="section-inner">
+    <div class="eyebrow">Technology Stack</div>
+    <h2 class="sh2">Production-grade architecture,<br>built to scale</h2>
+    <p class="sdesc">Every layer chosen for performance, reliability, and developer velocity — from React on the edge to PostgreSQL and MongoDB on the backend.</p>
+    <div class="tech-layout">
+      <div class="tech-left">
+        <div class="tech-category">
+          <div class="tech-cat-label">Frontend</div>
+          <div class="tech-pills">
+            <span class="tpill hi">React.js</span><span class="tpill hi">Next.js</span><span class="tpill">React Native</span><span class="tpill">Flutter</span><span class="tpill hi">Tailwind CSS</span><span class="tpill">Material-UI</span>
+          </div>
+        </div>
+        <div class="tech-category">
+          <div class="tech-cat-label">Backend</div>
+          <div class="tech-pills">
+            <span class="tpill hi">Node.js</span><span class="tpill hi">Express.js</span><span class="tpill hi">MongoDB</span><span class="tpill">PostgreSQL</span><span class="tpill hi">Redis</span><span class="tpill">Socket.io</span>
+          </div>
+        </div>
+        <div class="tech-category">
+          <div class="tech-cat-label">Email Delivery</div>
+          <div class="tech-pills">
+            <span class="tpill hi">SendGrid</span><span class="tpill">Mailgun</span><span class="tpill hi">AWS SES</span><span class="tpill">Postmark</span>
+          </div>
+        </div>
+        <div class="tech-category">
+          <div class="tech-cat-label">Auth & Security</div>
+          <div class="tech-pills">
+            <span class="tpill hi">JWT</span><span class="tpill hi">OAuth 2.0</span><span class="tpill">AES Encryption</span><span class="tpill">Rate Limiting</span><span class="tpill">DDoS Protection</span>
+          </div>
+        </div>
+        <div class="tech-category">
+          <div class="tech-cat-label">Cloud & Deployment</div>
+          <div class="tech-pills">
+            <span class="tpill hi">Vercel</span><span class="tpill hi">AWS</span><span class="tpill">DigitalOcean</span><span class="tpill hi">MongoDB Atlas</span><span class="tpill">AWS RDS</span><span class="tpill">AWS S3</span>
+          </div>
+        </div>
+        <div class="tech-category">
+          <div class="tech-cat-label">Integrations</div>
+          <div class="tech-pills">
+            <span class="tpill">Google Analytics</span><span class="tpill">HubSpot</span><span class="tpill">Salesforce</span><span class="tpill">Zapier</span>
+          </div>
+        </div>
+      </div>
+      <div class="tech-right">
+        <div class="arch">
+          <div class="arch-title">System Architecture</div>
+          <div class="arch-layer">
+            <div class="al-label">Client Layer</div>
+            <div class="al-boxes">
+              <span class="al-box fe">React / Next.js</span>
+              <span class="al-box fe">React Native</span>
+              <span class="al-box fe">Flutter</span>
+            </div>
+          </div>
+          <div class="arch-arrow">↕ REST API / WebSockets</div>
+          <div class="arch-layer">
+            <div class="al-label">API Layer</div>
+            <div class="al-boxes">
+              <span class="al-box be">Express.js</span>
+              <span class="al-box be">Socket.io</span>
+              <span class="al-box be">Redis Queue</span>
+            </div>
+          </div>
+          <div class="arch-arrow">↕ Data Access</div>
+          <div class="arch-layer">
+            <div class="al-label">Data Layer</div>
+            <div class="al-boxes">
+              <span class="al-box db">MongoDB</span>
+              <span class="al-box db">PostgreSQL</span>
+              <span class="al-box db">AWS S3</span>
+            </div>
+          </div>
+          <div class="arch-arrow">↕ Email Dispatch</div>
+          <div class="arch-layer">
+            <div class="al-label">Delivery Layer</div>
+            <div class="al-boxes">
+              <span class="al-box em">SendGrid</span>
+              <span class="al-box em">AWS SES</span>
+              <span class="al-box em">Mailgun</span>
+            </div>
+          </div>
+          <div class="arch-arrow">↕ Infrastructure</div>
+          <div class="arch-layer">
+            <div class="al-label">Cloud Layer</div>
+            <div class="al-boxes">
+              <span class="al-box cl">Vercel</span>
+              <span class="al-box cl">AWS EC2</span>
+              <span class="al-box cl">MongoDB Atlas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WORKFLOW ─── -->
+<section id="workflow" class="section">
+  <div class="section-inner">
+    <div class="eyebrow">Development Workflow</div>
+    <h2 class="sh2">From requirements to production<br>in five structured phases</h2>
+    <p class="sdesc">A disciplined methodology covering planning, backend, frontend, integration, and deployment with ongoing monitoring.</p>
+    <div class="wf-grid">
+      <div class="wf-step">
+        <div class="wf-num-wrap"><div class="wf-num">01</div></div>
+        <div class="wf-title">Planning & Requirements</div>
+        <div class="wf-desc">Define campaign structures, automation rules, and email personalization methods. Align stakeholders on RBAC, compliance, and deliverability targets.</div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-num-wrap"><div class="wf-num">02</div></div>
+        <div class="wf-title">Backend Development</div>
+        <div class="wf-desc">Build authentication with JWT and OAuth, email queueing via Redis, REST APIs, analytics data models, and WebSocket channels using Node.js and Express.</div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-num-wrap"><div class="wf-num">03</div></div>
+        <div class="wf-title">Frontend Development</div>
+        <div class="wf-desc">Develop React components for the drag-and-drop builder, subscriber dashboard, campaign setup flows, real-time analytics panels, and mobile views.</div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-num-wrap"><div class="wf-num">04</div></div>
+        <div class="wf-title">Integration & Testing</div>
+        <div class="wf-desc">Connect email delivery APIs, validate DKIM/SPF/DMARC, test A/B split logic, verify tracking pixels, and run end-to-end deliverability and load tests.</div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-num-wrap"><div class="wf-num">05</div></div>
+        <div class="wf-title">Deployment & Maintenance</div>
+        <div class="wf-desc">Deploy frontend on Vercel, backend on AWS or DigitalOcean, monitor system health, manage IP reputation, and roll out updates iteratively.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ANALYTICS ─── -->
+<section id="analytics" class="section">
+  <div class="section-inner">
+    <div class="analytics-layout">
+      <div class="analytics-left">
+        <div class="eyebrow">Analytics & Tracking</div>
+        <h2 class="sh2">Understand every<br>send, click, and open</h2>
+        <p class="sdesc">Real-time insight across every campaign — from geolocation heatmaps to per-link CTR breakdowns.</p>
+        <div class="analytics-features">
+          <div class="af-item">
+            <div class="af-icon fi-cyan"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+            <div class="af-text"><h4>Real-time reporting dashboard</h4><p>Live campaign metrics via Socket.io — open events, clicks, and bounce signals update as they happen.</p></div>
+          </div>
+          <div class="af-item">
+            <div class="af-icon fi-green"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div class="af-text"><h4>Geolocation & device tracking</h4><p>See where in the world your subscribers open emails and which devices they use — desktop, mobile, tablet.</p></div>
+          </div>
+          <div class="af-item">
+            <div class="af-icon fi-pink"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+            <div class="af-text"><h4>Heatmap click analytics</h4><p>Visualize where subscribers click within each email — identify winning CTAs and underperforming content zones.</p></div>
+          </div>
+          <div class="af-item">
+            <div class="af-icon fi-amber"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+            <div class="af-text"><h4>A/B test result analysis</h4><p>Compare subject lines, body content, and CTAs across audience splits with statistical significance scoring.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="analytics-right">
+        <div class="analytics-panel">
+          <div class="ap-header">
+            <span class="ap-header-title">Campaign Analytics</span>
+            <span class="ap-live">LIVE</span>
+          </div>
+          <div class="ap-body">
+            <div class="ap-metrics">
+              <div class="ap-metric">
+                <div class="apm-label">Open Rate</div>
+                <div class="apm-val" style="color:var(--cyan);">42.6%</div>
+                <div class="apm-trend trend-up">↑ 5.2% vs last campaign</div>
+              </div>
+              <div class="ap-metric">
+                <div class="apm-label">Click-Through</div>
+                <div class="apm-val" style="color:var(--green);">18.3%</div>
+                <div class="apm-trend trend-up">↑ 2.1% vs last campaign</div>
+              </div>
+              <div class="ap-metric">
+                <div class="apm-label">Bounce Rate</div>
+                <div class="apm-val" style="color:var(--pink);">0.4%</div>
+                <div class="apm-trend trend-up">↓ 0.1% improved</div>
+              </div>
+              <div class="ap-metric">
+                <div class="apm-label">Unsubscribes</div>
+                <div class="apm-val" style="color:var(--amber);">0.2%</div>
+                <div class="apm-trend trend-up">↓ within safe range</div>
+              </div>
+            </div>
+            <div class="ap-chart">
+              <div class="apc-header">
+                <span class="apc-title">Opens over time (14d)</span>
+                <span class="apc-val">128,420 total</span>
+              </div>
+              <div class="sparkline-wrap">
+                <svg viewBox="0 0 300 50" preserveAspectRatio="none">
+                  <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00d4ff" stop-opacity=".3"/><stop offset="100%" stop-color="#00d4ff" stop-opacity="0"/></linearGradient></defs>
+                  <path d="M0,40 L20,35 L40,30 L60,32 L80,22 L100,18 L120,20 L140,14 L160,10 L180,12 L200,8 L220,6 L240,9 L260,5 L280,7 L300,4" fill="none" stroke="#00d4ff" stroke-width="2"/>
+                  <path d="M0,40 L20,35 L40,30 L60,32 L80,22 L100,18 L120,20 L140,14 L160,10 L180,12 L200,8 L220,6 L240,9 L260,5 L280,7 L300,4 L300,50 L0,50 Z" fill="url(#sg)"/>
+                </svg>
+              </div>
+            </div>
+            <div class="ap-geo">
+              <div class="apg-title">Top regions</div>
+              <div class="geo-row"><span class="geo-flag">🇮🇳</span><span class="geo-name">India</span><div class="geo-bar-wrap"><div class="geo-bar" style="width:82%;"></div></div><span class="geo-pct">82%</span></div>
+              <div class="geo-row"><span class="geo-flag">🇺🇸</span><span class="geo-name">United States</span><div class="geo-bar-wrap"><div class="geo-bar" style="width:54%;"></div></div><span class="geo-pct">54%</span></div>
+              <div class="geo-row"><span class="geo-flag">🇬🇧</span><span class="geo-name">United Kingdom</span><div class="geo-bar-wrap"><div class="geo-bar" style="width:38%;"></div></div><span class="geo-pct">38%</span></div>
+              <div class="geo-row"><span class="geo-flag">🇩🇪</span><span class="geo-name">Germany</span><div class="geo-bar-wrap"><div class="geo-bar" style="width:21%;"></div></div><span class="geo-pct">21%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── COMPLIANCE ─── -->
+<section id="compliance" class="section">
+  <div class="section-inner">
+    <div class="eyebrow">Security & Compliance</div>
+    <h2 class="sh2">Enterprise protection,<br>regulatory compliance built-in</h2>
+    <p class="sdesc">Every layer of MailFlow is designed to protect sender reputation, subscriber data, and platform integrity.</p>
+    <div class="comp-grid">
+      <div class="comp-card">
+        <div class="comp-badge cb-green">✓ Regulatory</div>
+        <div class="comp-title">GDPR & CAN-SPAM</div>
+        <div class="comp-desc">Full data protection compliance with transparent consent flows, easy opt-out on every email, and double opt-in subscriber confirmation.</div>
+        <ul class="comp-list">
+          <li>Consent management on signup</li>
+          <li>One-click global unsubscribe</li>
+          <li>Data deletion on request</li>
+        </ul>
+      </div>
+      <div class="comp-card">
+        <div class="comp-badge cb-blue">✓ Email Auth</div>
+        <div class="comp-title">DKIM, SPF & DMARC</div>
+        <div class="comp-desc">Email authentication protocols that verify sender identity, improve inbox deliverability, and prevent domain spoofing and phishing attacks.</div>
+        <ul class="comp-list">
+          <li>Custom DKIM signing per domain</li>
+          <li>SPF record validation</li>
+          <li>DMARC policy enforcement</li>
+        </ul>
+      </div>
+      <div class="comp-card">
+        <div class="comp-badge cb-amber">✓ Encryption</div>
+        <div class="comp-title">AES Data Encryption</div>
+        <div class="comp-desc">Sensitive subscriber data and email content encrypted at rest and in transit. API keys and credentials stored with AES-256 encryption.</div>
+        <ul class="comp-list">
+          <li>AES-256 at rest</li>
+          <li>TLS in transit</li>
+          <li>Encrypted API key storage</li>
+        </ul>
+      </div>
+      <div class="comp-card">
+        <div class="comp-badge cb-green">✓ Reputation</div>
+        <div class="comp-title">IP & Domain Reputation</div>
+        <div class="comp-desc">Continuous monitoring of sending IPs and domains to prevent blacklisting. Automated alerts when reputation scores drop below thresholds.</div>
+        <ul class="comp-list">
+          <li>Blacklist monitoring</li>
+          <li>Reputation score alerts</li>
+          <li>Dedicated IP management</li>
+        </ul>
+      </div>
+      <div class="comp-card">
+        <div class="comp-badge cb-blue">✓ Anti-Spam</div>
+        <div class="comp-title">reCAPTCHA & Validation</div>
+        <div class="comp-desc">Signup forms protected by Google reCAPTCHA to prevent bot registrations. Email validation on import keeps list hygiene and sender scores high.</div>
+        <ul class="comp-list">
+          <li>reCAPTCHA v3 on signup</li>
+          <li>Email format validation</li>
+          <li>Disposable email filtering</li>
+        </ul>
+      </div>
+      <div class="comp-card">
+        <div class="comp-badge cb-amber">✓ Infrastructure</div>
+        <div class="comp-title">Rate Limiting & DDoS</div>
+        <div class="comp-desc">Server-level rate limiting and DDoS protection prevent API abuse and server overload. Fair usage enforcement keeps the platform reliable for all users.</div>
+        <ul class="comp-list">
+          <li>Per-IP rate limiting</li>
+          <li>DDoS mitigation layer</li>
+          <li>API quota management</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ADMIN ─── -->
+<section id="admin" class="section">
+  <div class="section-inner">
+    <div class="admin-layout">
+      <div>
+        <div class="admin-mock">
+          <div class="mock-topbar">
+            <div class="mock-dot" style="background:#ff5f57;"></div>
+            <div class="mock-dot" style="background:#febc2e;"></div>
+            <div class="mock-dot" style="background:#28c840;"></div>
+            <span class="mock-topbar-title">mailflow / admin / users</span>
+          </div>
+          <div style="display:flex;min-height:240px;">
+            <div class="am-sidebar">
+              <div class="am-sidebar-title">Admin Panel</div>
+              <div class="am-nav-item active"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Users</div>
+              <div class="am-nav-item"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/></svg>Campaigns</div>
+              <div class="am-nav-item"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Analytics</div>
+              <div class="am-nav-item"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Security</div>
+              <div class="am-nav-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M16.24 7.76a6 6 0 0 1 0 8.49M4.93 19.07a10 10 0 0 1 0-14.14M7.76 16.24a6 6 0 0 1 0-8.49"/></svg>API Keys</div>
+            </div>
+            <div class="am-content" style="flex:1;">
+              <div style="font-family:var(--font-mono);font-size:.6rem;color:var(--muted);margin-bottom:.625rem;text-transform:uppercase;letter-spacing:.08em;">Active Users</div>
+              <div class="am-row">
+                <div class="am-user-dot" style="background:rgba(79,111,255,.2);color:var(--accent);">SD</div>
+                <span style="font-size:.72rem;flex:1;">Sudarsan D.</span>
+                <span class="am-role role-admin">Admin</span>
+              </div>
+              <div class="am-row">
+                <div class="am-user-dot" style="background:rgba(0,212,255,.15);color:var(--cyan);">PR</div>
+                <span style="font-size:.72rem;flex:1;">Priya R.</span>
+                <span class="am-role role-mgr">Campaign Mgr</span>
+              </div>
+              <div class="am-row">
+                <div class="am-user-dot" style="background:rgba(0,229,160,.12);color:var(--green);">AK</div>
+                <span style="font-size:.72rem;flex:1;">Arjun K.</span>
+                <span class="am-role role-mgr">Campaign Mgr</span>
+              </div>
+              <div class="am-row">
+                <div class="am-user-dot" style="background:rgba(107,122,153,.15);color:var(--muted2);">VT</div>
+                <span style="font-size:.72rem;flex:1;">Vani T.</span>
+                <span class="am-role role-view">Viewer</span>
+              </div>
+              <div class="am-row">
+                <div class="am-user-dot" style="background:rgba(255,184,0,.12);color:var(--amber);">MK</div>
+                <span style="font-size:.72rem;flex:1;">Mohan K.</span>
+                <span class="am-role role-view">Viewer</span>
+              </div>
+              <div style="margin-top:.75rem;display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-family:var(--font-mono);font-size:.6rem;color:var(--muted);">QUOTA: 8,420 / 10,000 emails used</span>
+                <div style="width:100px;height:4px;background:var(--border);border-radius:2px;overflow:hidden;"><div style="width:84%;height:100%;background:linear-gradient(90deg,var(--accent),var(--cyan));border-radius:2px;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="admin-right">
+        <div class="eyebrow">Admin Panel</div>
+        <h2 class="sh2">Full control over<br>every user and campaign</h2>
+        <div class="admin-points">
+          <div class="ap-point">
+            <div class="ap-point-num">01</div>
+            <div class="ap-point-text"><h4>User & subscription management</h4><p>Approve or reject users, assign roles, manage API keys, and track individual sender reputation scores from a single admin view.</p></div>
+          </div>
+          <div class="ap-point">
+            <div class="ap-point-num">02</div>
+            <div class="ap-point-text"><h4>Campaign dashboard oversight</h4><p>View, edit, pause, and delete any campaign across all users. Monitor live performance and intervene on deliverability issues in real time.</p></div>
+          </div>
+          <div class="ap-point">
+            <div class="ap-point-num">03</div>
+            <div class="ap-point-text"><h4>Email quota & usage tracking</h4><p>Track sending limits per account, enforce upgrade thresholds, and view platform-wide usage to manage infrastructure scaling.</p></div>
+          </div>
+          <div class="ap-point">
+            <div class="ap-point-num">04</div>
+            <div class="ap-point-text"><h4>Blacklist & whitelist management</h4><p>Maintain global and per-account blacklists to prevent spam abuse. Whitelist trusted senders to bypass delivery filters.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section id="cta">
+  <div class="section-inner" style="max-width:1200px;margin:0 auto;padding:80px 0;">
+    <div class="cta-box">
+      <div class="eyebrow" style="justify-content:center;">Team 20 · Faceless Devs</div>
+      <h2 class="sh2">Ready to launch<br>your email platform?</h2>
+      <p class="sdesc">MailFlow delivers every module from the project specification — authentication to analytics — in a deployable full-stack architecture. Built at Sri Sai Ram Institute of Technology.</p>
+      <div class="cta-btns">
+        <button class="hero-btn-main" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">View All Features</button>
+        <button class="hero-btn-sec" onclick="document.getElementById('tech').scrollIntoView({behavior:'smooth'})">Explore Tech Stack</button>
+      </div>
+      <div class="cta-label">
+        <div class="cta-label-item"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>GDPR Compliant</div>
+        <div class="cta-label-item"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>99.9% Deliverability</div>
+        <div class="cta-label-item"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Full Stack Architecture</div>
+        <div class="cta-label-item"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Real-time Analytics</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="footer-logo-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        MailFlow
+      </div>
+      <p class="footer-tagline">A full-stack Email Marketing Platform with bulk sending, automation, A/B testing, and real-time analytics.</p>
+      <div class="footer-built">Built by <span>Team 20 — Faceless Devs</span><br>Sri Sai Ram Institute of Technology<br>Stack: React · Node.js · MongoDB · AWS</div>
+    </div>
+    <div class="footer-col">
+      <h5>Platform</h5>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#analytics">Analytics</a></li>
+        <li><a href="#compliance">Security</a></li>
+        <li><a href="#admin">Admin Panel</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Technology</h5>
+      <ul>
+        <li><a href="#tech">Frontend Stack</a></li>
+        <li><a href="#tech">Backend Stack</a></li>
+        <li><a href="#tech">Email Delivery</a></li>
+        <li><a href="#tech">Cloud & DevOps</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Project</h5>
+      <ul>
+        <li><a href="#workflow">Dev Workflow</a></li>
+        <li><a href="#features">Specifications</a></li>
+        <li><a href="#compliance">Compliance</a></li>
+        <li><a href="#cta">Get Started</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2024 MailFlow · Team 20 — Faceless Devs · Sri Sai Ram Institute of Technology</span>
+    <div class="footer-badges">
+      <span class="fbadge">GDPR</span>
+      <span class="fbadge">CAN-SPAM</span>
+      <span class="fbadge">DKIM</span>
+      <span class="fbadge">Full Stack</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ─── WEBGL HERO ─── */
+(function(){
+  const canvas = document.getElementById('hero-canvas');
+  const gl = canvas.getContext('webgl')||canvas.getContext('experimental-webgl');
+  if(!gl) return;
+
+  function resize(){
+    const h = document.getElementById('hero');
+    canvas.width = h.offsetWidth;
+    canvas.height = h.offsetHeight;
+    gl.viewport(0,0,canvas.width,canvas.height);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const vert = `attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}`;
+  const frag = `
+precision mediump float;
+uniform vec2 uR;uniform vec2 uM;uniform float uT;uniform float uB;uniform float uA;
+float rand(vec2 c){return fract(sin(dot(c,vec2(12.9898,78.233)))*43758.5453);}
+vec2 rot(vec2 p,float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c)*p;}
+vec3 grad(float t){
+  vec3 a=vec3(0.05,0.08,0.35);
+  vec3 b=vec3(0.12,0.18,0.65);
+  vec3 c2=vec3(0.0,0.52,0.9);
+  if(t<0.5)return mix(a,b,t*2.0);
+  return mix(b,c2,(t-0.5)*2.0);
+}
+void main(){
+  vec2 uv0=gl_FragCoord.xy/uR;
+  float asp=uR.x/uR.y;
+  vec2 pp=uv0*2.0-1.0;
+  pp.x*=asp;
+  vec2 pr=rot(pp,uA);
+  pr.x/=asp;
+  vec2 uv=pr*0.5+0.5;
+  float wx=sin(uv.y*7.0+uT*0.4)*0.009+cos(uv.x*5.0+uT*0.25)*0.007;
+  float wy=cos(uv.x*6.0+uT*0.3)*0.006;
+  uv.x+=wx;uv.y+=wy;
+  vec3 base=grad(clamp(uv.x,0.0,1.0));
+  vec2 mUv=uM/uR;
+  float d=length(uv0-mUv);
+  float spot=(1.0-2.2*pow(d/0.6,1.1))*0.7;
+  float stripe=fract(uv.x*uB);
+  float shine=smoothstep(0.0,0.15,stripe)*smoothstep(1.0,0.85,stripe);
+  float noise=(rand(gl_FragCoord.xy*0.5+uT*0.3)-0.5)*0.08;
+  vec3 col=vec3(spot)*0.5+base+vec3(shine)*0.08-vec3(stripe)*0.25+noise;
+  gl_FragColor=vec4(col,0.95);
+}`;
+
+  function mkShader(type,src){
+    const s=gl.createShader(type);
+    gl.shaderSource(s,src);gl.compileShader(s);return s;
+  }
+  const prog=gl.createProgram();
+  gl.attachShader(prog,mkShader(gl.VERTEX_SHADER,vert));
+  gl.attachShader(prog,mkShader(gl.FRAGMENT_SHADER,frag));
+  gl.linkProgram(prog);gl.useProgram(prog);
+
+  const buf=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(prog,'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+
+  const uR=gl.getUniformLocation(prog,'uR');
+  const uM=gl.getUniformLocation(prog,'uM');
+  const uT=gl.getUniformLocation(prog,'uT');
+  const uB=gl.getUniformLocation(prog,'uB');
+  const uA=gl.getUniformLocation(prog,'uA');
+
+  let mx=canvas.width/2,my=canvas.height/2,smx=mx,smy=my;
+  document.getElementById('hero').addEventListener('mousemove',function(e){
+    const r=canvas.getBoundingClientRect();
+    mx=e.clientX-r.left;
+    my=canvas.height-(e.clientY-r.top);
+  });
+
+  (function loop(t){
+    requestAnimationFrame(loop);
+    smx+=(mx-smx)*0.06;smy+=(my-smy)*0.06;
+    gl.uniform2f(uR,canvas.width,canvas.height);
+    gl.uniform2f(uM,smx,smy);
+    gl.uniform1f(uT,t*0.001);
+    gl.uniform1f(uB,20);
+    gl.uniform1f(uA,-0.28);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  })(0);
+})();
+
+/* ─── CHART BARS ─── */
+(function(){
+  const wrap = document.getElementById('chart-bars');
+  if(!wrap) return;
+  const vals = [28,42,35,55,48,62,58,70,65,78,72,82,75,88];
+  vals.forEach(function(v){
+    const b = document.createElement('div');
+    b.className='cb';
+    b.style.height=(v/88*56)+'px';
+    wrap.appendChild(b);
+  });
+})();
+
+/* ─── MARQUEE DUPLICATE ─── */
+(function(){
+  const t = document.getElementById('marquee-track');
+  if(t){ const clone = t.cloneNode(true); clone.id=''; t.parentNode.appendChild(clone); }
+})();
+
+/* ─── NAV SCROLL EFFECT ─── */
+window.addEventListener('scroll',function(){
+  const nav=document.getElementById('nav');
+  if(window.scrollY>80){ nav.style.background='rgba(4,7,15,0.95)'; }
+  else { nav.style.background='rgba(4,7,15,0.8)'; }
+});
+</script>
+</body>
+</html>
